@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TriviaQuiz - Test Your Knowledge!</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="game-container">
+        <!-- Header -->
+        <header class="game-header">
+            <div class="logo">
+                <span class="logo-icon">🎯</span>
+                <h1>TriviaQuiz</h1>
+            </div>
+            <div class="header-stats">
+                <div class="stat-item">
+                    <span class="stat-label">BEST</span>
+                    <span class="stat-value" id="high-score">0</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Game Area -->
+        <main class="game-main">
+            <!-- Start Screen -->
+            <div class="screen start-screen" id="start-screen">
+                <div class="start-content">
+                    <div class="mascot">🧠</div>
+                    <h2>Ready to Test Your Knowledge?</h2>
+                    <p class="subtitle">50+ questions across 5 exciting categories!</p>
+                    
+                    <div class="category-selection">
+                        <h3>Choose a Category</h3>
+                        <div class="category-grid">
+                            <button class="category-btn" data-category="all">
+                                <span class="cat-icon">🎲</span>
+                                <span class="cat-name">All Categories</span>
+                            </button>
+                            <button class="category-btn" data-category="science">
+                                <span class="cat-icon">🔬</span>
+                                <span class="cat-name">Science</span>
+                            </button>
+                            <button class="category-btn" data-category="history">
+                                <span class="cat-icon">🏛️</span>
+                                <span class="cat-name">History</span>
+                            </button>
+                            <button class="category-btn" data-category="pop-culture">
+                                <span class="cat-icon">🎬</span>
+                                <span class="cat-name">Pop Culture</span>
+                            </button>
+                            <button class="category-btn" data-category="sports">
+                                <span class="cat-icon">⚽</span>
+                                <span class="cat-name">Sports</span>
+                            </button>
+                            <button class="category-btn" data-category="geography">
+                                <span class="cat-icon">🌍</span>
+                                <span class="cat-name">Geography</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <button class="start-btn" id="start-btn">START QUIZ</button>
+                </div>
+            </div>
+
+            <!-- Quiz Screen -->
+            <div class="screen quiz-screen hidden" id="quiz-screen">
+                <div class="quiz-header">
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="progress-fill"></div>
+                    </div>
+                    <div class="quiz-info">
+                        <span class="question-counter" id="question-counter">1 / 10</span>
+                        <span class="category-badge" id="current-category">Science</span>
+                    </div>
+                </div>
+
+                <div class="timer-container">
+                    <div class="timer-bar">
+                        <div class="timer-fill" id="timer-fill"></div>
+                    </div>
+                    <span class="timer-text" id="timer-text">15s</span>
+                </div>
+
+                <div class="question-container">
+                    <h2 class="question-text" id="question-text">Loading question...</h2>
+                </div>
+
+                <div class="answers-grid" id="answers-grid">
+                    <button class="answer-btn" data-index="0">
+                        <span class="answer-letter">A</span>
+                        <span class="answer-text">Answer 1</span>
+                    </button>
+                    <button class="answer-btn" data-index="1">
+                        <span class="answer-letter">B</span>
+                        <span class="answer-text">Answer 2</span>
+                    </button>
+                    <button class="answer-btn" data-index="2">
+                        <span class="answer-letter">C</span>
+                        <span class="answer-text">Answer 3</span>
+                    </button>
+                    <button class="answer-btn" data-index="3">
+                        <span class="answer-letter">D</span>
+                        <span class="answer-text">Answer 4</span>
+                    </button>
+                </div>
+
+                <div class="score-display">
+                    <div class="score-item">
+                        <span class="score-label">SCORE</span>
+                        <span class="score-value" id="current-score">0</span>
+                    </div>
+                    <div class="score-item">
+                        <span class="score-label">STREAK</span>
+                        <span class="streak-value" id="streak-count">🔥 0</span>
+                    </div>
+                    <div class="score-item">
+                        <span class="score-label">MULTIPLIER</span>
+                        <span class="multiplier-value" id="multiplier">x1</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Results Screen -->
+            <div class="screen results-screen hidden" id="results-screen">
+                <div class="results-content">
+                    <div class="result-emoji" id="result-emoji">🏆</div>
+                    <h2 class="result-title" id="result-title">Quiz Complete!</h2>
+                    
+                    <div class="final-score-container">
+                        <span class="final-score-label">YOUR SCORE</span>
+                        <span class="final-score" id="final-score">0</span>
+                        <span class="rating-badge" id="rating-badge">Novice</span>
+                    </div>
+
+                    <div class="stats-summary">
+                        <div class="stat-box">
+                            <span class="stat-box-value" id="correct-count">0</span>
+                            <span class="stat-box-label">Correct</span>
+                        </div>
+                        <div class="stat-box">
+                            <span class="stat-box-value" id="accuracy">0%</span>
+                            <span class="stat-box-label">Accuracy</span>
+                        </div>
+                        <div class="stat-box">
+                            <span class="stat-box-value" id="max-streak">0</span>
+                            <span class="stat-box-label">Best Streak</span>
+                        </div>
+                    </div>
+
+                    <div class="rating-scale">
+                        <h3>Rating Scale</h3>
+                        <div class="rating-bars">
+                            <div class="rating-bar" data-rating="Novice">
+                                <span class="rating-name">Novice</span>
+                                <div class="rating-progress"><div class="rating-fill" style="width: 20%"></div></div>
+                                <span class="rating-range">0-1000</span>
+                            </div>
+                            <div class="rating-bar" data-rating="Apprentice">
+                                <span class="rating-name">Apprentice</span>
+                                <div class="rating-progress"><div class="rating-fill" style="width: 40%"></div></div>
+                                <span class="rating-range">1001-2500</span>
+                            </div>
+                            <div class="rating-bar" data-rating="Scholar">
+                                <span class="rating-name">Scholar</span>
+                                <div class="rating-progress"><div class="rating-fill" style="width: 60%"></div></div>
+                                <span class="rating-range">2501-4000</span>
+                            </div>
+                            <div class="rating-bar" data-rating="Expert">
+                                <span class="rating-name">Expert</span>
+                                <div class="rating-progress"><div class="rating-fill" style="width: 80%"></div></div>
+                                <span class="rating-range">4001-5500</span>
+                            </div>
+                            <div class="rating-bar" data-rating="Genius">
+                                <span class="rating-name">Genius</span>
+                                <div class="rating-progress"><div class="rating-fill" style="width: 100%"></div></div>
+                                <span class="rating-range">5500+</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="action-buttons">
+                        <button class="action-btn primary" id="play-again-btn">Play Again</button>
+                        <button class="action-btn secondary" id="share-btn">Share Results</button>
+                        <button class="action-btn secondary" id="change-category-btn">Change Category</button>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- Footer -->
+        <footer class="game-footer">
+            <p>🎯 TriviaQuiz - Challenge Your Mind!</p>
+        </footer>
+    </div>
+
+    <!-- Confetti Canvas -->
+    <canvas id="confetti-canvas" class="confetti-canvas"></canvas>
+
+    <script src="script.js"></script>
+</body>
+</html>
